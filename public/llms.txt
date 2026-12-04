@@ -19,6 +19,7 @@
 - [Markdown overview](https://mdelixir.dev/index.md): Capabilities, installation, and examples.
 - [Hex package](https://hex.pm/packages/mdex): Releases and dependencies.
 - [Source code](https://github.com/leandrocp/mdex): Implementation, issues, and contributions.
+- [CLI installer](https://mdelixir.dev/install-cli.sh): Installs the `mdex` command-line tool on macOS and Linux with `curl -fsSL https://mdelixir.dev/install-cli.sh | sh`.
 
 ## Agent resources
 

@@ -112,14 +112,16 @@ export const WEBMCP_TOOLS = [
 
       const mixButton = document.querySelector('[data-copy="code-mix"]');
       const igniterCommand = document.getElementById("code-igniter");
+      const cliCommand = document.getElementById("code-cli");
 
-      if (!mixButton?.dataset.copyText || !igniterCommand) {
+      if (!mixButton?.dataset.copyText || !igniterCommand || !cliCommand) {
         throw new Error("MDEx installation instructions are unavailable");
       }
 
       return {
         mix: mixButton.dataset.copyText,
         igniter: igniterCommand.textContent.trim(),
+        cli: cliCommand.textContent.trim(),
       };
     },
   },

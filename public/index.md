@@ -34,6 +34,12 @@ end
 mix igniter.install mdex
 ```
 
+Install the `mdex` CLI on macOS or Linux to render Markdown in the terminal or convert it to HTML, JSON, and more:
+
+```bash
+curl -fsSL https://mdelixir.dev/install-cli.sh | sh
+```
+
 ## Quick Example
 
 ```elixir
