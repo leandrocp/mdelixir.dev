@@ -1,6 +1,4 @@
-import { createHighlighter } from "@lumis-sh/lumis";
 import { htmlMultiThemes } from "@lumis-sh/lumis/formatters";
-import { multiThemesPreAttrs, openTag } from "@lumis-sh/lumis/formatters/html";
 import plaintext from "@lumis-sh/lumis/langs/plaintext";
 import latte from "@lumis-sh/themes/catppuccin_latte";
 import macchiato from "@lumis-sh/themes/catppuccin_macchiato";
@@ -17,9 +15,10 @@ import xml from "@lumis-sh/wasm-xml";
  *
  * Code blocks are written as `<pre><code class="language-LANG">` holding plain
  * (HTML-escaped) source, and `@lumis-sh/vite` highlights them in place, keeping
- * every attribute written on either element. Inline snippets are a `<code
- * data-lumis="LANG">` that is not the first child of a `<pre>`, so the Vite
- * plugin leaves it alone and `lumisInlineCode` highlights it instead.
+ * every attribute written on either element. With `inlineCode`, it also
+ * highlights a `<code data-language="LANG">` (or `class="language-LANG"`) outside
+ * a `<pre>`. The formatter's `preAttrs` don't reach inline code, so an inline
+ * snippet sets `background-color: transparent` on its own `<code>`.
  * Everything runs in Node during dev and build, so the browser downloads no
  * highlighter and no parsers — it only ever receives finished HTML.
  *
@@ -42,31 +41,6 @@ const TRANSPARENT = { style: "background-color: transparent;" };
  */
 const LANGUAGES = [bash, elixir, html, json, markdown, plaintext, xml];
 
-const INLINE_CODE = /<code((?:[^>"']|"[^"]*"|'[^']*')*)>([^<]*)<\/code>/g;
-const ATTRIBUTE = /([a-zA-Z_:][-\w:.]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
-const NAMED_ENTITIES = { lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", amp: "&" };
-
-function decodeEntities(text) {
-  return text.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (match, body) => {
-    if (body[0] === "#") {
-      const code =
-        body[1] === "x" || body[1] === "X"
-          ? Number.parseInt(body.slice(2), 16)
-          : Number.parseInt(body.slice(1), 10);
-      return Number.isNaN(code) ? match : String.fromCodePoint(code);
-    }
-    return NAMED_ENTITIES[body] ?? match;
-  });
-}
-
-function parseAttributes(source) {
-  const attributes = {};
-  for (const [, name, doubled, singled, bare] of source.matchAll(ATTRIBUTE)) {
-    attributes[name.toLowerCase()] = decodeEntities(doubled ?? singled ?? bare ?? "");
-  }
-  return attributes;
-}
-
 function formatter(language, structure) {
   return htmlMultiThemes({
     language,
@@ -77,42 +51,6 @@ function formatter(language, structure) {
   });
 }
 
-/**
- * Highlight `<code data-lumis="LANG">` snippets that sit in the page's own markup.
- *
- * The inline structure writes the token spans alone, so the authored `<code>`
- * takes the theme's base color the way a block's `<pre>` would.
- */
-function lumisInlineCode() {
-  let ready;
-
-  return {
-    name: "lumis-inline-code",
-
-    async transformIndexHtml(source) {
-      ready ??= createHighlighter({ languages: LANGUAGES });
-      const highlighter = await ready;
-
-      return source.replace(INLINE_CODE, (match, attributeSource, rawSource) => {
-        const { "data-lumis": language, ...authored } = parseAttributes(attributeSource);
-        if (!language) return match;
-
-        const spans = highlighter.highlight(
-          decodeEntities(rawSource),
-          formatter(language, "inline"),
-        );
-        const attrs = multiThemesPreAttrs({
-          themes: THEMES,
-          defaultTheme: DEFAULT_THEME,
-          attrs: { ...TRANSPARENT, ...authored },
-        });
-
-        return `${openTag("code", attrs)}${spans}</code>`;
-      });
-    },
-  };
-}
-
 export function lumisHighlight() {
-  return [lumis({ languages: LANGUAGES, formatter }), lumisInlineCode()];
+  return lumis({ languages: LANGUAGES, formatter, inlineCode: true });
 }
