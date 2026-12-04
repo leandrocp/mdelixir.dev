@@ -52,6 +52,20 @@ rendered = ~MD"""
 """HEEX
 ```
 
+## CLI
+
+The `mdex` CLI renders Markdown in the terminal, or converts it to HTML, XML, JSON, CommonMark, Quill Delta, or Slack mrkdwn. It is a single binary for macOS and Linux, and does not need Elixir.
+
+```bash
+curl -fsSL https://mdelixir.dev/install-cli.sh | sh
+
+mdex README.md
+mdex --to html --unsafe README.md -o README.html
+cat notes.md | mdex --width 72 --highlight none
+```
+
+Source, Homebrew tap, and options: https://github.com/leandrocp/mdex_cli
+
 ## Primary Links
 
 - Docs: https://hexdocs.pm/mdex

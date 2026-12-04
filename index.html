@@ -145,6 +145,9 @@
         <a href="#why-mdex" class="text-stone-600 dark:text-stone-400 hover:text-brand transition flex items-center gap-1">
           <span class="text-brand">##</span> Compare
         </a>
+        <a href="#mdex-cli" class="text-stone-600 dark:text-stone-400 hover:text-brand transition flex items-center gap-1">
+          <span class="text-brand">##</span> CLI
+        </a>
         <a href="https://hexdocs.pm/mdex" target="_blank" rel="noopener" class="text-stone-600 dark:text-stone-400 hover:text-brand transition flex items-center gap-1">
           <span class="text-brand">##</span> Docs
         </a>
@@ -166,6 +169,7 @@
         <a href="#features" class="text-stone-600 dark:text-stone-400 hover:text-brand transition">## Features</a>
         <a href="#blazingly-fast" class="text-stone-600 dark:text-stone-400 hover:text-brand transition">## Speed</a>
         <a href="#why-mdex" class="text-stone-600 dark:text-stone-400 hover:text-brand transition">## Compare</a>
+        <a href="#mdex-cli" class="text-stone-600 dark:text-stone-400 hover:text-brand transition">## CLI</a>
         <a href="https://hexdocs.pm/mdex" target="_blank" rel="noopener" class="text-stone-600 dark:text-stone-400 hover:text-brand transition">## Docs</a>
         <a href="https://hex.pm/packages/mdex" target="_blank" rel="noopener" class="text-stone-600 dark:text-stone-400 hover:text-brand transition">## Hex.pm</a>
         <a href="https://github.com/leandrocp/mdex" target="_blank" rel="noopener" class="text-stone-600 dark:text-stone-400 hover:text-brand transition">## GitHub</a>
@@ -1028,6 +1032,58 @@ end</code></pre>
           <p><sup>7</sup> Possible with <a href="https://hex.pm/packages/earmark_reversal" target="_blank" rel="noopener" class="text-brand hover:underline">earmark_reversal</a></p>
           <p><sup>8</sup> EarmarkParser supports Kramdown-style attributes</p>
           <p><sup>9</sup> No custom plugin API</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mdex-cli" class="py-20 sm:py-24 px-4 sm:px-6 overflow-hidden">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-bold mb-4 text-center" data-animate="slide-up">
+          <a href="#mdex-cli" class="hover:underline hover:decoration-brand hover:decoration-2 transition-all">
+            <span class="text-brand">##</span> MDEx in Your Terminal
+          </a>
+        </h2>
+        <p class="text-stone-600 dark:text-stone-400 text-center mb-12 max-w-2xl mx-auto" data-animate="fade-in">
+          The <code class="text-brand">mdex</code> CLI renders Markdown in the terminal, or converts it to HTML, XML, JSON, CommonMark, Quill Delta, or Slack mrkdwn. One binary, no Elixir required.
+        </p>
+
+        <div class="grid lg:grid-cols-2 gap-8 items-center" data-animate="slide-up">
+          <div class="space-y-4 min-w-0">
+            <div class="code-block hover:border-brand transition-colors">
+              <div class="flex items-center justify-between px-3 sm:px-4 py-2 bg-stone-100 dark:bg-stone-800 border-b border-stone-200 dark:border-stone-700">
+                <div class="flex items-center gap-2">
+                  <span class="text-brand text-sm">$</span>
+                  <span class="text-stone-400 dark:text-stone-500 text-xs">Install on macOS and Linux</span>
+                </div>
+                <button data-copy="code-cli-install" class="text-stone-400 dark:text-stone-500 hover:text-brand transition text-xs" aria-label="Copy CLI install command">
+                  [copy]
+                </button>
+              </div>
+              <pre class="p-3 sm:p-4 text-sm overflow-x-auto bg-white dark:bg-stone-900"><span class="text-stone-400 dark:text-stone-500 select-none" aria-hidden="true">$ </span><code id="code-cli-install" data-lumis="bash">curl -fsSL https://mdelixir.dev/install-cli.sh | sh</code></pre>
+            </div>
+
+            <div class="code-block">
+              <div class="flex items-center justify-between px-3 sm:px-4 py-2 bg-stone-100 dark:bg-stone-800 border-b border-stone-200 dark:border-stone-700">
+                <span class="text-sm text-stone-500 dark:text-stone-400">// Usage</span>
+                <span class="text-stone-300 dark:text-stone-600 text-xs hidden sm:inline">[-][o][x]</span>
+              </div>
+              <pre class="p-3 sm:p-4 text-sm overflow-x-auto bg-white dark:bg-stone-900"><code data-lumis="bash">mdex README.md
+mdex --to html --unsafe README.md -o README.html
+cat notes.md | mdex --width 72 --highlight none</code></pre>
+            </div>
+
+            <p class="text-sm text-stone-600 dark:text-stone-400">
+              Also on <a href="https://github.com/leandrocp/homebrew-mdex" target="_blank" rel="noopener" class="text-brand hover:underline">Homebrew</a> and <a href="https://github.com/leandrocp/mdex_cli/releases" target="_blank" rel="noopener" class="text-brand hover:underline">GitHub Releases</a>. Every MDEx option is a flag. See the <a href="https://github.com/leandrocp/mdex_cli" target="_blank" rel="noopener" class="text-brand hover:underline">mdex_cli README</a>.
+            </p>
+          </div>
+
+          <div class="code-block min-w-0">
+            <div class="flex items-center justify-between px-4 py-2 bg-stone-100 dark:bg-stone-800 border-b border-stone-200 dark:border-stone-700">
+              <span class="text-sm text-stone-500 dark:text-stone-400">>> mdex demo.md</span>
+              <span class="text-stone-300 dark:text-stone-600 text-xs">[-][o][x]</span>
+            </div>
+            <img src="/images/mdex-cli-demo.gif" alt="mdex rendering a Markdown file with a heading, a tip alert, a table, a task list, and highlighted Elixir code in the terminal" width="840" height="640" loading="lazy" class="block w-full h-auto bg-[#1e1e2e]">
+          </div>
         </div>
       </div>
     </section>

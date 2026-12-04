@@ -7,6 +7,7 @@ const SECTIONS = {
   liveview: { id: "phoenix-liveview-ready", label: "Phoenix LiveView" },
   ai_applications: { id: "built-for-ai-applications", label: "AI Applications" },
   comparison: { id: "why-mdex", label: "Why MDEx" },
+  cli: { id: "mdex-cli", label: "CLI" },
   testimonials: { id: "what-people-say", label: "Testimonials" },
 };
 
