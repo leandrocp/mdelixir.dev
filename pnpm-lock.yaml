@@ -19,8 +19,8 @@ importers:
         specifier: ^0.10.8
         version: 0.10.8
       '@lumis-sh/themes':
-        specifier: ^0.4.4
-        version: 0.4.4
+        specifier: ^0.4.7
+        version: 0.4.7
       '@lumis-sh/vite':
         specifier: ^0.2.3
         version: 0.2.3(@lumis-sh/lumis@0.10.8)(vite@8.3.7(esbuild@0.27.4)(jiti@2.7.0))
@@ -308,8 +308,8 @@ packages:
     peerDependencies:
       '@lumis-sh/lumis': ^0.10.8
 
-  '@lumis-sh/themes@0.4.4':
-    resolution: {integrity: sha512-tEGrjeRh7ULLvyBd7rrVn1Q42qHjlL97yuqqm8fPGIgSDaYqgzc6WUMGC5W/GWtfMMo10QQSja0vhNsssqPrUw==}
+  '@lumis-sh/themes@0.4.7':
+    resolution: {integrity: sha512-twOZmUZItDWAxBvYQLJRXbGkoV2fw1EsP6h1tqeda7ymKgofrVR4L+epwKM54996K2wj5E9XEe/i1a40BczlAg==}
 
   '@lumis-sh/vite@0.2.3':
     resolution: {integrity: sha512-vkuD718/THmGkuOwENRutaJxIpu6AzizT3+XLu5nhiqB4m05pU6NzIV05HXq3c1P0/DP+5/sF0+cuShR+NxN6g==}
@@ -1783,7 +1783,7 @@ snapshots:
       unified: 11.0.5
       unist-util-visit: 5.2.0
 
-  '@lumis-sh/themes@0.4.4': {}
+  '@lumis-sh/themes@0.4.7': {}
 
   '@lumis-sh/vite@0.2.3(@lumis-sh/lumis@0.10.8)(vite@8.3.7(esbuild@0.27.4)(jiti@2.7.0))':
     dependencies:
