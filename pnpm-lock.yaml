@@ -34,8 +34,8 @@ importers:
         specifier: ^0.26.6
         version: 0.26.6(@lumis-sh/lumis@0.10.8)
       '@lumis-sh/wasm-elixir':
-        specifier: ^0.26.10
-        version: 0.26.10(@lumis-sh/lumis@0.10.8)
+        specifier: ^0.26.11
+        version: 0.26.11(@lumis-sh/lumis@0.10.8)
       '@lumis-sh/wasm-html':
         specifier: ^0.26.6
         version: 0.26.6(@lumis-sh/lumis@0.10.8)
@@ -341,8 +341,8 @@ packages:
       '@lumis-sh/lumis':
         optional: true
 
-  '@lumis-sh/wasm-elixir@0.26.10':
-    resolution: {integrity: sha512-rXdfRjUugP8U+F87F8V6FdjaI12cIyyvk0+hmTcnfvhxdGpssAQLKDTNNwKp3K0v3l5Dj3XbbiZ1y8v7W99DWg==}
+  '@lumis-sh/wasm-elixir@0.26.11':
+    resolution: {integrity: sha512-4jfAS0MTzoTHWDSixXU8jjou82alk6MWtp8ws9GYLStSdBMXq7HYPMyiSizjIJMtSKkPc7c3craSIDXNn1KSzw==}
     peerDependencies:
       '@lumis-sh/lumis': ^0.10.8
     peerDependenciesMeta:
@@ -1815,7 +1815,7 @@ snapshots:
     optionalDependencies:
       '@lumis-sh/lumis': 0.10.8
 
-  '@lumis-sh/wasm-elixir@0.26.10(@lumis-sh/lumis@0.10.8)':
+  '@lumis-sh/wasm-elixir@0.26.11(@lumis-sh/lumis@0.10.8)':
     optionalDependencies:
       '@lumis-sh/lumis': 0.10.8
 
