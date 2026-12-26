@@ -27,7 +27,7 @@
     "@lumis-sh/wasm-markdown": "^0.26.5",
     "@lumis-sh/wasm-xml": "^0.26.6",
     "@tailwindcss/vite": "^4.3",
-    "oxfmt": "^0.83",
+    "oxfmt": "^0.84",
     "oxlint": "^1.99",
     "tailwindcss": "^4.3",
     "tidewave": "^0.10",
